@@ -92,11 +92,11 @@ def numba_calculate_beta_sobolev(tau_sobolevs, beta_sobolevs):
     """
     for i in prange(len(tau_sobolevs)):
         if tau_sobolevs[i] > 1e3:
-            beta_sobolevs[i] = tau_sobolevs[i] ** -1
-        elif tau_sobolevs[i] < 1e-4:
+            beta_sobolevs[i] = 1.0 / tau_sobolevs[i]
+        elif abs(tau_sobolevs[i]) < 1e-4:
             beta_sobolevs[i] = 1 - 0.5 * tau_sobolevs[i]
         else:
-            beta_sobolevs[i] = (1 - np.exp(-tau_sobolevs[i])) / (
+            beta_sobolevs[i] = -np.expm1(-tau_sobolevs[i]) / (
                 tau_sobolevs[i]
             )
     return beta_sobolevs
